@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réveillon BH 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a comparison a group of friends decides with
+   IDEA the night sky over the Lagoa da Pampulha: every party is a spark, the ticket counter below
+   PICTURE price sky: each party a dot by price, rows by what the ticket includes
+   COLOUR blue-black night #0a0f1c band, white paper below, firework magenta, champagne amber and teal support (no violet)
+   TYPE Big Shoulders Display + Inter
+   LAYOUT night band with title and sky; then ranking column beside filters and ticket cards; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#11151d,#eef1f6);--mut:light-dark(#555d6c,#9aa3b4);--line:light-dark(#e3e6ec,#262e40);--panel:light-dark(#f5f6f8,#141a28);--pink:light-dark(#c2005f,#ff4fa3);--amber:light-dark(#8f5600,#ffb547);--link:light-dark(#1554c9,#7fb0ff);--night:#0a0f1c;--sky:#eef1f6;--sky-mut:#a3acbd;--grid:#1f2738;--c0:#ff4fa3;--c1:#ffb547;--c2:#3fd0b6;--c3:#6b7486}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+html{scrollbar-color:var(--mut) transparent}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.night{background:var(--night);color:var(--sky)}
+h1{font:800 clamp(38px,6vw,64px)/1.02 "Big Shoulders Display",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h2{font:800 clamp(28px,3.4vw,38px)/1.05 "Big Shoulders Display",Inter,sans-serif;margin:0 0 6px}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:60ch;margin:0;color:#c9d0dc}
+.lede b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#c9d0dc;margin:28px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;min-height:360px;margin-top:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px Inter,sans-serif;fill:var(--sky-mut);font-variant-numeric:tabular-nums}
+.fig .row{font-weight:600;fill:#fff}
+.fig .ann{fill:#fff;font-weight:600;paint-order:stroke;stroke:var(--night);stroke-width:4px}
+.dot{cursor:pointer;stroke:var(--night);stroke-width:1.5;transition:r .2s cubic-bezier(.16,1,.3,1)}
+.dot:hover,.dot:focus{stroke:#fff;stroke-width:2;outline:none;r:8px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#11151d;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:240px;z-index:3}
+.tip b{display:block;font-size:14px}
+.note{font-size:13px;color:var(--mut)}
+.night .note{color:var(--sky-mut);max-width:80ch}
+.main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.rank{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rank ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.rank li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+.rank .n{font:800 20px/1 "Big Shoulders Display",Inter,sans-serif;color:var(--pink)}
+.rank button{all:unset;cursor:pointer;font-weight:600;font-size:15px;line-height:1.25}
+.rank button:hover,.rank button:focus-visible{text-decoration:underline}
+.rank .sc{font-size:13px;color:var(--mut);white-space:nowrap;text-align:right}
+.rank .bar{grid-column:2/4;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.rank .bar span{display:block;height:100%;background:var(--pink)}
+.who{font-size:13px;color:var(--mut);margin-top:12px}
+.status{font-size:14px;margin:6px 0 0}
+.empty{font-size:14px;color:var(--mut);margin-top:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.ctrl label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.ctrl input[type=search],.ctrl select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+.ctrl input[type=search]{width:min(240px,100%)}
+.ctrl .chk{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:15px}
+.ctrl .chk input{width:20px;height:20px;accent-color:var(--pink)}
+.ctrl input[type=range]{accent-color:var(--pink);width:170px;min-height:28px}
+.count{font-size:14px;color:var(--mut);margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--bg);scroll-margin-top:20px;transition:box-shadow .35s cubic-bezier(.16,1,.3,1),border-color .35s}
+.card:hover{border-color:color-mix(in srgb,var(--mut) 45%,var(--line));box-shadow:0 6px 20px -10px rgb(10 15 28 / .25)}
+.card.flash{box-shadow:0 0 0 3px var(--pink)}
+.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.meta span+span::before{content:"·";margin-right:10px;color:var(--line)}
+.card h3{margin:0;font-size:18px;line-height:1.25;text-wrap:balance}
+.card .where{margin-top:-4px}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price .v{font:800 32px/1 "Big Shoulders Display",Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price .v.na{font-size:20px;color:var(--mut)}
+.pt{font-size:13px;color:var(--mut);margin:0}
+.inc{display:grid;gap:4px;font-size:14px;margin:2px 0}
+.inc div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap;align-self:start;border:1px solid currentColor}
+.t-yes{color:var(--pink)}.t-mid{color:var(--amber)}.t-no{color:var(--mut)}
+.inc span.d{color:var(--mut)}
+.att{font-size:14px;margin:0}
+.att b{font-weight:600}
+.obs{font-size:13px;color:var(--mut);margin:0}
+.foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.stars{display:flex;gap:2px}
+.stars button{all:unset;cursor:pointer;width:36px;height:44px;display:grid;place-items:center;color:color-mix(in srgb,var(--mut) 35%,var(--line));border-radius:8px;transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s}
+.stars svg{width:22px;height:22px;fill:currentColor}
+.stars button.on{color:var(--pink)}
+.stars:not([aria-disabled=true]) button:hover{transform:translateY(-2px);color:var(--pink)}
+.stars button:active{transform:scale(.92)}
+.stars button:focus-visible{outline:2px solid var(--pink)}
+.stars[aria-disabled=true] button{cursor:default}
+.team{font-size:13px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.buy{font-size:14px;font-weight:600;color:var(--link);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;text-decoration-thickness:1.5px;white-space:nowrap;transition:text-decoration-color .2s;min-height:44px;display:inline-flex;align-items:center}
+.buy:hover{text-decoration-color:currentColor}
+.buy svg{width:14px;height:14px;margin-left:4px;stroke:currentColor;fill:none;stroke-width:2}
+.me{display:grid;gap:6px;margin:14px 0 4px}
+.me label{font-size:13px;color:var(--mut)}
+.me .row{display:flex;gap:8px}
+.me input{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+.btn{font:600 15px Inter,sans-serif;color:#fff;background:var(--pink);border:0;border-radius:8px;padding:0 16px;min-height:44px;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),filter .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.as{font-size:15px;margin:14px 0 0}
+.link{all:unset;cursor:pointer;color:var(--link);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.voters{font-size:13px;color:var(--mut);margin:0}
+.voters b{color:var(--ink);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.tbl th{font-weight:600;font-size:13px;color:var(--mut);background:var(--panel);position:sticky;top:0}
+.tbl th:first-child,.tbl td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);white-space:normal;min-width:180px;max-width:260px}
+.tbl th:first-child{background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.avg{font-weight:700}
+.tbl td .sc{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;font-weight:700;color:#fff;background:color-mix(in srgb,var(--pink) calc(var(--k)*100%),var(--c3))}
+.tbl td.none{color:var(--line)}
+.tbl button{all:unset;cursor:pointer;font-weight:600}
+.tbl button:hover{text-decoration:underline}
+details{margin-top:28px;font-size:14px;color:var(--mut)}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.rank{position:static}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="band night">
+<div class="wrap">
+<h1>Réveillon 2027 em BH: onde a turma vira o ano</h1>
+<p class="lede" id="lede">Comparativo das festas de Réveillon de Belo Horizonte e Nova Lima, com preço, open bar, open food e atrações.</p>
+<div class="legend" aria-hidden="true"><span><i style="background:var(--c0)"></i>Bebida e comida inclusas</span><span><i style="background:var(--c1)"></i>Só bebida</span><span><i style="background:var(--c2)"></i>Só comida</span><span><i style="background:var(--c3)"></i>Nada incluso ou sem informação</span></div>
+<div class="fig" id="fig"><svg id="sky" role="img" aria-label="Preço do ingresso mais barato de cada festa, agrupado pelo que o ingresso inclui"></svg><div class="tip" id="tip" hidden></div></div>
+<p class="note" id="skynote">Cada ponto é uma festa, no preço do ingresso individual mais barato à venda (sem taxa). Toque num ponto para ver a festa.</p>
+</div>
+</header>
+<main class="band">
+<div class="wrap main">
+<aside class="rank" id="ranking" aria-labelledby="rk-h">
+<h2 id="rk-h">Ranking da turma</h2>
+<form class="me" id="meform" hidden><label for="nome">Seu nome, para a turma saber quem votou</label><div class="row"><input id="nome" maxlength="40" autocomplete="nickname" required placeholder="Ex.: Ana"><button class="btn" type="submit">Votar</button></div></form>
+<p class="as" id="as" hidden>Votando como <b id="asname"></b> · <button type="button" class="link" id="rename">trocar nome</button></p>
+<p class="status" id="status">Carregando votos…</p>
+<ol id="rklist"></ol>
+<p class="empty" id="rkempty" hidden>Ninguém votou ainda. Dê de 1 a 5 estrelas nas festas ao lado: a média de todos aparece aqui, da mais querida para a menos.</p>
+<p class="who" id="who"></p>
+<p class="note">Cada pessoa dá uma nota por festa e pode mudar quando quiser, deste mesmo celular ou computador. Qualquer pessoa com o link vê os nomes e as notas.</p>
+<p class="note"><a href="#quem">Ver quem votou em quê</a></p>
+</aside>
+<section id="festas" aria-labelledby="fs-h">
+<h2 id="fs-h">Todas as festas</h2>
+<div class="ctrl">
+<label>Buscar<input type="search" id="q" placeholder="Nome, atração, bairro…"></label>
+<label>Tipo<select id="tipo"><option value="">Todos</option><option>Festa</option><option>Clube</option><option>Bar/Balada</option><option>Restaurante/Hotel</option><option>Público</option></select></label>
+<label>Região<select id="reg"><option value="">Todas</option></select></label>
+<label>Ordenar<select id="sort"><option value="nota">Nota da turma</option><option value="preco">Menor preço</option><option value="horas">Mais horas de festa</option><option value="nome">Nome</option></select></label>
+<label><span>Até <output id="maxv">qualquer preço</output></span><input type="range" id="max" min="50" max="800" step="10" value="800"></label>
+<label class="chk"><input type="checkbox" id="all"> Só com bebida e comida inclusas</label>
+</div>
+<p class="count" id="count"></p>
+<div class="cards" id="cards"></div>
+<details>
+<summary>Como os dados foram levantados</summary>
+<p>Pesquisa feita em 3 de dezembro de 2026 em todas as páginas de Réveillon de Belo Horizonte e Nova Lima no Sympla, na Shotgun, na Nenety e na 4Fun, nos sites oficiais (Virada Fest, PIC) e em guias da imprensa (SouBH, Clib, Diário do Comércio, O Tempo, Estado de Minas). O preço é o do ingresso individual adulto mais barato que estava à venda, sem a taxa da plataforma. Lotes viram rápido nesta época: confira o valor no link antes de comprar.</p>
+<p>Algumas páginas do Sympla não mostraram os ingressos durante a pesquisa; nelas o preço aparece como “a confirmar”. Ficaram de fora dois cultos religiosos com ceia gratuita e o Réveillon Carretão, em Contagem.</p>
+</details>
+</section>
+</div>
+<section class="wrap" id="quem" aria-labelledby="qm-h" style="margin-top:clamp(40px,6vw,72px);scroll-margin-top:16px">
+<h2 id="qm-h">Quem votou em quê</h2>
+<p class="note" id="qmnote">As festas que receberam nota, da maior média para a menor, com a nota de cada pessoa.</p>
+<div class="tbl" id="matrix"></div>
+</section>
+</main>
+<script>
+{
+const D = [{"id":"pic","nome":"Réveillon do PIC 2027","tipo":"Clube","regiao":"Pampulha","local":"Pampulha Iate Clube (orla da Lagoa)","horario":"21h–4h","horas":7,"open_bar":"Completo","bar_detalhe":"Whisky, chope, espumante, gin, drinques, refri e água durante 7h","open_food":"Completo","food_detalhe":"Antepastos, salgados volantes e ceia completa","atracoes":"Banda Made in 80, Bloco Ziriguidum","estilo":"Flashback, axé/carnaval","preco_min":630,"preco_texto":"Não sócio R$ 630 · sócio R$ 560 (1º lote; clube avisou reajuste no início de dezembro)","plataforma":"Site do clube","url":"https://www.ingressospic.com.br","publico":"Amigos e família","obs":"Vista da queima de fogos da Pampulha; festa dos 65 anos do clube"},{"id":"iate","nome":"Réveillon Iate 2027","tipo":"Clube","regiao":"Pampulha","local":"Iate Tênis Clube (Av. Otacílio Negrão de Lima, 1350)","horario":"20h–5h","horas":9,"open_bar":"Básico","bar_detalhe":"Star Premium: cerveja, refri e água · Camarote Smirnoff (R$ 370): + whisky 8 anos, vodka e gin · Mesas: tudo","open_food":"Parcial","food_detalhe":"Open food só no setor Mesas (Salão Portinari)","atracoes":"Felipe Araújo, Grupo Akatu, Tavinho, DJ Matheux, DJ Danny Albuquerque","estilo":"Sertanejo, pagode, DJ","preco_min":230,"preco_texto":"Star Premium R$ 230 · Camarote Smirnoff R$ 370 · Mesas R$ 2.800 (2º lote, +15% taxa). A revendedora 4Fun anuncia 25% de desconto","plataforma":"Nenety","url":"https://nenety.com.br/reveillon-iate-2027__4072","publico":"18+ (14+ com pai ou mãe)","obs":"Uma das viradas mais tradicionais da cidade"},{"id":"viradafest","nome":"Réveillon Virada Fest 2027","tipo":"Festa","regiao":"Pampulha","local":"Casa Pampulha (orla da Lagoa)","horario":"21h–5h","horas":8,"open_bar":"Completo","bar_detalhe":"Premium: whisky 8 anos, vodka, gin, Xeque Mate, cerveja, energético · Mesa: whisky 12 anos + espumante","open_food":"Completo","food_detalhe":"Finger foods e petisco mineiro · Mesa inclui ceia e churrasco fogo de chão","atracoes":"Alex Rodrigues, Humberto, Matheus BK, Paula Lopes, RH Bernardes, Léo Barroso, Deejay Dandan","estilo":"Sertanejo, pagode, DJ","preco_min":260,"preco_texto":"Premium R$ 260 · Mesa R$ 375 por pessoa (mesas de 4 a 10) · 2º lote","plataforma":"Sympla (ou direto, sem taxa)","url":"https://www.sympla.com.br/evento/reveillon-viradafest-2027-casa-pampulha/3614056","publico":"Amigos e família","obs":"19ª edição; dá pra comprar sem taxa falando com a organização"},{"id":"surreal","nome":"Réveillon Surreal 2027","tipo":"Festa","regiao":"Sul (BR-356)","local":"Rooftop do Mercado de Origem (Olhos d\u0027Água)","horario":"21h–5h","horas":8,"open_bar":"Incluso","bar_detalhe":"Open bar incluso (cardápio não publicado no Sympla)","open_food":"Incluso","food_detalhe":"Open food incluso (cardápio não publicado no Sympla)","atracoes":"A Firma, Balão Vermelho, Pedro Leitte \u0026 Anderson Alemão, Quintal do Índio","estilo":"Samba, rock nacional, sertanejo, axé","preco_min":310,"preco_texto":"1º lote unissex R$ 310 (+R$ 37,20 taxa)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-surreal-2027/3604976","publico":"Amigos (menores com os pais)","obs":"Formato show, público em pé; poucas mesas, por ordem de chegada"},{"id":"amanhecer","nome":"Réveillon Amanhecer 2027","tipo":"Festa","regiao":"Nova Lima","local":"Mix Garden (Jardim Canadá) – mudou do Espaço Ava","horario":"21h–5h","horas":8,"open_bar":"Completo","bar_detalhe":"Espumante, vinho, Absolut, Beefeater, Red Label, cerveja, energético, refri, suco","open_food":"Completo","food_detalhe":"Salgados finos, cantinho mineiro, massas, hambúrguer, pizza, saladas e frutas","atracoes":"Putz Grilla, Lurex (tributo Queen), CA$H, Velotrol, DJ Siman","estilo":"Rock, pop rock","preco_min":300,"preco_texto":"1º lote unissex R$ 300 · mesa R$ 450 por pessoa (4 a 6) · infantil R$ 150 (+taxa)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-amanhecer-2027-mix-garden/3558555","publico":"Amigos (menores com os pais)","obs":"Casa para 3.500 pessoas; formato show, em pé"},{"id":"ranchobill","nome":"Réveillon Rancho Bill All Inclusive","tipo":"Festa","regiao":"Pampulha","local":"Rancho Bill (Santa Terezinha)","horario":"21h–6h","horas":9,"open_bar":"Incluso","bar_detalhe":"Open bar a noite toda (cardápio não detalhado)","open_food":"Incluso","food_detalhe":"Open food a noite toda (cardápio não detalhado)","atracoes":"Nayla Brizard + Contento (show da virada), Marina Araújo, Júlia Rocha, DJs Cláudio Dias e Ton · Pista 2: Yuri Castro, B2Brothers, DJ Mendez","estilo":"Pop, show drag, tribal house","preco_min":370,"preco_texto":"3º lote R$ 370 (+R$ 37 taxa); lotes anteriores esgotados","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-rancho-bill-all-inclusive-2027/3570433","publico":"LGBTQIA+","obs":"Duas pistas; 9 horas de festa"},{"id":"raro","nome":"Réveillon do Raro 2027","tipo":"Festa","regiao":"Oeste","local":"Expominas (coberto)","horario":"22h–6h","horas":8,"open_bar":"Completo","bar_detalhe":"Spaten, Jameson, Beefeater, Absolut, Red Bull, Campari, Aperol, Coca-Cola","open_food":"Completo","food_detalhe":"Pizza, tiras de frango, hambúrguer, batata frita, doces","atracoes":"Fred Freitas, Greg \u0026 Gont, Hott, Lucas \u0026 Vitor, Stoll","estilo":"Open format, eletrônico, funk, pagode, sertanejo","preco_min":317,"preco_texto":"Pré-lote feminino R$ 317 · masculino R$ 417 (+~13% taxa); preço informado pela 4Fun","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-do-raro-2027-full-open-food-e-full-open-bar-premium/3659492","publico":"18+","obs":"Espaço coberto: se chover, a festa segue"},{"id":"club415","nome":"Réveillon 415 · ARTBAT (Open Bar)","tipo":"Festa","regiao":"Nova Lima","local":"Club 415 (Jardim Canadá)","horario":"21h–6h","horas":9,"open_bar":"Completo","bar_detalhe":"Red Bull, Absolut, Tanqueray, Red Label, Aperol, Heineken, refri, água, suco (pista e área VIP)","open_food":"Não","food_detalhe":"Comida não inclusa","atracoes":"ARTBAT, Analu, Binaryh, Kiko Franco, Plastik Funk, Solarce Brothers","estilo":"Música eletrônica","preco_min":550,"preco_texto":"4º lote, vendas até 31/12 · Feminino: meia R$ 530, social R$ 550, inteira R$ 1.060 · Masculino: meia R$ 570, social R$ 590, inteira R$ 1.140 · + 12% de taxa","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-415-artbat-open-bar/3547551","publico":"18+","obs":"Headliner internacional; única data open bar do ano no clube · preço por gênero; o mostrado é o Social feminino (meia exige comprovante)"},{"id":"alive","nome":"Réveillon ALIVE 2027","tipo":"Festa","regiao":"Nova Lima","local":"Espaço Mariângela (Jardim Canadá)","horario":"22h–5h","horas":7,"open_bar":"Completo","bar_detalhe":"Gin, vinhos importados, shots, espumante, whisky","open_food":"Completo","food_detalhe":"Salgadinhos, japonês, massas, mini burgers, finger foods e café da manhã","atracoes":"Rick \u0026 Nogueira, Baile do Maguá, DJ Juba, Bloco Funk You","estilo":"Sertanejo, samba-rock, axé, eletrônico","preco_min":null,"preco_texto":"Preço não carregou no Sympla · setores Espaço ALIVE (individual), Mesa compartilhada (2) e Mezanino (4, com Chandon)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-alive-2027/3582180","publico":"Amigos","obs":"Jardins, lago e deck"},{"id":"vivalavida","nome":"Réveillon Viva La Vida 2027","tipo":"Festa","regiao":"Nova Lima","local":"Contemporâneo Hall (Av. Toronto, 200)","horario":"21h–5h","horas":8,"open_bar":"Completo","bar_detalhe":"Whisky 12 anos, vodka premium, espumante rosé, vinhos importados, shots, gin, cervejas premium","open_food":"Completo","food_detalhe":"Jantar, japonês na virada, finger foods, cantinho mineiro e café da manhã às 4h","atracoes":"Então Brilha, Sertanejo no Label, Saxhousebeat, DJ Junio Assis","estilo":"Sertanejo, house com sax, DJ","preco_min":null,"preco_texto":"Preço não carregou no Sympla · vendas também por WhatsApp (31) 99665-0007","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-viva-la-vida-2027/3246576","publico":"18+","obs":"16ª edição; coquetel e champagne na chegada"},{"id":"mira","nome":"Réveillon Mira 2027","tipo":"Bar/Balada","regiao":"Centro","local":"Mira! – rooftop no 25º andar, Praça Sete","horario":"22h–6h","horas":8,"open_bar":"Não","bar_detalhe":"Bar à venda; ingresso Ouro vira 100% em consumação","open_food":"Não","food_detalhe":"Mini pizza à venda; pão de queijo e café liberados no amanhecer","atracoes":"DJs Max, Ed Luiz, Nath Leles, Grabs, Diega","estilo":"Pop, anos 2000, eletrohits, rock, funk","preco_min":120,"preco_texto":"Prata R$ 120 (só entrada) · Ouro até R$ 280 (valor vira consumação)","plataforma":"Shotgun","url":"https://shotgun.live/pt-br/events/reveillonmira2027","publico":"18+","obs":"Vista 360º da cidade; festa até o nascer do sol; sem reserva de mesa"},{"id":"casarosa","nome":"Réveillon da Casa Rosa 2027 (Open Bar)","tipo":"Bar/Balada","regiao":"Noroeste","local":"Casa Rosa do Bonfim","horario":"21h–5h","horas":8,"open_bar":"Completo","bar_detalhe":"Jameson, Xeque Mate, Heineken, Blue Moon, Lagunitas, drinks autorais e clássicos, espumante, vinhos","open_food":"Não","food_detalhe":"Comida vendida à parte","atracoes":"Odilara (brasilidades), DJs Tilulu e Vhinny","estilo":"MPB, samba, samba-rock","preco_min":280,"preco_texto":"A partir de R$ 280","plataforma":"Shotgun","url":"https://shotgun.live/pt-br/events/reveilloncasarosa2027","publico":"Amigos","obs":"1ª edição; quintal com vista para os fogos da cidade"},{"id":"praiaburitis","nome":"Réveillon Praia Buritis 2027","tipo":"Festa","regiao":"Oeste","local":"Praia Buritis (Rua Moisés Kalil, 209)","horario":"21h–4h","horas":7,"open_bar":"Incluso","bar_detalhe":"Pista VIP com open bar (bebidas não detalhadas)","open_food":"Não informado","food_detalhe":"Não informado","atracoes":"Hott, Davi Ferraz, DJ Bruno D\u0027Z","estilo":"Pagode, axé, DJ","preco_min":270,"preco_texto":"2º lote feminino R$ 270 · masculino R$ 320 · infantil (10–17) R$ 170 · mesa (reserva) R$ 550 (+10% taxa)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-praia-buritis-2027/3520843","publico":"Amigos e família","obs":"Mesas de 2 a 11 pessoas, com escolha de numeração"},{"id":"mallard","nome":"Réveillon Mallard Premium 2027","tipo":"Festa","regiao":"Pampulha","local":"Mallard Recepções (orla da Lagoa)","horario":"21h–5h","horas":8,"open_bar":"Completo","bar_detalhe":"Gin, vodka, espumante, chope Krug Bier, energético, drinks, água de coco","open_food":"Completo","food_detalhe":"Cantinho mineiro, salgados finos, ilha com chef, jantar às 2h e sobremesas","atracoes":"Banda do Marcão, Felipe \u0026 Loreto, Locomotiva Rock","estilo":"Axé, sertanejo, rock","preco_min":380,"preco_texto":"Black Friday R$ 380 · 1º lote individual R$ 430 · mesa R$ 560 por pessoa · infantil R$ 250 (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-mallard-2027/3582349","publico":"Amigos e família","obs":"Vista para a queima de fogos; espaço kids"},{"id":"estancia","nome":"Réveillon Estância Pampulha 2027","tipo":"Festa","regiao":"Pampulha","local":"Estância Pampulha (Engenho Nogueira)","horario":"20h–4h","horas":8,"open_bar":"Completo","bar_detalhe":"Chope Heineken e Brahma, Absolut, Red Label, Gordon\u0027s, espumante, Aperol, energético","open_food":"Completo","food_detalhe":"Entradinhas, pratos quentes e fogo de chão","atracoes":"2 shows ao vivo + DJ (nomes não divulgados)","estilo":"Shows variados","preco_min":450,"preco_texto":"Só mesas (4 a 14 pessoas) · 3º lote R$ 450 por pessoa (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-estancia-pampulha-2027/3576536","publico":"Família","obs":"Mesa reservada, estacionamento e espaço kids"},{"id":"villareal","nome":"Réveillon Premium Villa Real Pampulha","tipo":"Festa","regiao":"Pampulha","local":"Villa Real Pampulha (orla)","horario":"22h–4h","horas":6,"open_bar":"Completo","bar_detalhe":"Caipirinhas e caipivodkas Smirnoff, chope, espumante no brinde","open_food":"Completo","food_detalhe":"Frios, frutas, salgados, ceia, tortas e café da manhã","atracoes":"Guilherme Sena \u0026 Gustavo, Pimenta na Veia, Batuque Legal, DJ Thiago Prado, bateria Explode Coração","estilo":"Sertanejo, axé, pagode, samba","preco_min":290,"preco_texto":"1º lote: pista R$ 290 · mesa R$ 350 por pessoa. O lote virou em 12/11 e o valor atual não carregou","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-premium-2027-villa-real-pampulha-eventos-10a-edicao/3623009","publico":"Amigos e família","obs":"10ª edição; boate com DJ no Salão Panorâmico"},{"id":"acaiaca","nome":"Réveillon nas Alturas – Terraço Acaiaca","tipo":"Festa","regiao":"Centro","local":"Terraço Acaiaca, 25º andar (Av. Afonso Pena)","horario":"22h–4h","horas":6,"open_bar":"Completo","bar_detalhe":"Stella, Original, caipirinhas, mojito, moscow mule, gin tônica, negroni, energético + 1 whisky e 1 espumante por mesa","open_food":"Completo","food_detalhe":"Antepastos e buffet do Terraço","atracoes":"DVJ Roy (videoclipes em painel de LED)","estilo":"Flashback","preco_min":null,"preco_texto":"Preço não carregou no Sympla · WhatsApp (31) 99732-1980","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-nas-alturas-terraco-acaiaca-open-bar-e-open-food/3628041","publico":"Amigos","obs":"Vista do alto do Centro"},{"id":"rosamiranda","nome":"Réveillon Buffet Rosa Miranda","tipo":"Festa","regiao":"Pampulha","local":"Espaço \u0026 Buffet Rosa Miranda (Castelo)","horario":"22h–4h","horas":6,"open_bar":"Completo","bar_detalhe":"Heineken e Original 600 ml, caipis Smirnoff, Gordon\u0027s, vinho Concha y Toro, espumante","open_food":"Completo","food_detalhe":"Buffet completo servido por garçons","atracoes":"DJ Hugo Santiago, Banda W.com (3h de show)","estilo":"Hits de todas as épocas","preco_min":null,"preco_texto":"Preço não carregou no Sympla · crianças de 6 a 10 anos R$ 150","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-2027-buffet-rosa-miranda-all-inclusive/3590145","publico":"Família","obs":"Mesas por ordem de compra"},{"id":"gueto","nome":"Réveillon Estação Gueto All Inclusive","tipo":"Festa","regiao":"Centro-Sul","local":"Prédio GIS+ (Av. Barbacena, 33, Barro Preto)","horario":"22h–5h","horas":7,"open_bar":"Completo","bar_detalhe":"Heineken, Brahma, Petra, gin tônica, cuba libre, shots, energético (espumante não incluso)","open_food":"Completo","food_detalhe":"Antepastos, salgados e pratos","atracoes":"DJs Luiz Marks, Marco Vieira, Oliver Nelson · Angela Evans, Nega Jackie · drags Gaby Camburão e Dolly Piercing","estilo":"Pop, house, show drag","preco_min":null,"preco_texto":"Preço não carregou no Sympla","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-estacao-gueto-all-inclusive-na-gis/3583659","publico":"LGBTQIA+","obs":"Local novo nesta edição"},{"id":"newhorizons","nome":"New Horizons – Réveillon 2027","tipo":"Festa","regiao":"Sul (BR-356)","local":"Pastus + Mitra (BH Outlet, BR-356)","horario":"21h–4h","horas":7,"open_bar":"Incluso","bar_detalhe":"Open bar full (cardápio pelo WhatsApp)","open_food":"Incluso","food_detalhe":"Open food full (cardápio pelo WhatsApp)","atracoes":"Dois ambientes: sertanejo e eletrônico (nomes não divulgados)","estilo":"Sertanejo, eletrônico","preco_min":400,"preco_texto":"1º lote feminino R$ 400 · masculino R$ 500 · infantil R$ 250 (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/new-horizons-reveillon-2027/3660827","publico":"Amigos","obs":"Duas casas vizinhas integradas"},{"id":"olympico","nome":"Réveillon Flashback – Olympico Club","tipo":"Clube","regiao":"Centro-Sul","local":"Olympico Club (Serra)","horario":"21h30–3h30","horas":6,"open_bar":"Completo","bar_detalhe":"Espumante, chopp Läut, Red Label, drinks premium, refri","open_food":"Completo","food_detalhe":"Salgados, comida de buteco, ceia, doces e mesa de café","atracoes":"DJ Eduardo Aum, Banda Old is Cool","estilo":"Flashback","preco_min":570,"preco_texto":"Pista esgotada · mesa de 4 ou 6 lugares R$ 570","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-flashback-2027-olympico-club/3621090","publico":"Amigos e família","obs":"Só restam mesas"},{"id":"misterrock","nome":"Réveillon Mister Rock","tipo":"Bar/Balada","regiao":"Oeste","local":"Mister Rock (Prado)","horario":"22h–5h","horas":7,"open_bar":"Completo","bar_detalhe":"Heineken, Stella, chopp IPA, Jack Daniel\u0027s, Red Label, Absolut, Smirnoff, drinks","open_food":"Completo","food_detalhe":"Frios, salgados, jantar e café da manhã","atracoes":"Lurex (Queen), Harley Queen, Tomarock, The Homer (Pearl Jam), Mister Rock Band","estilo":"Rock","preco_min":220,"preco_texto":"Promo R$ 220 · individual R$ 250 · mesa 2 lugares R$ 600 · mesa 4 R$ 1.200 (valores da descrição do produtor)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/31-12-reveillon-mister-rock-lurex-harley-queen-tomarock-the-homer-e-mister-rock-band/3645694","publico":"Amigos","obs":"Venda física sem taxa no bar"},{"id":"mexican","nome":"Réveillon The Mexican All Inclusive","tipo":"Bar/Balada","regiao":"Leste","local":"The Mexican Gastropub (Sagrada Família)","horario":"22h–5h","horas":7,"open_bar":"Completo","bar_detalhe":"Tequila, whisky 8 anos, espumante, gin importado, vodka, caipis, Eisenbahn, Petra","open_food":"Completo","food_detalhe":"Tacos, quesadillas, enchiladas, nachos, wings, churros","atracoes":"DJ Fill, DJ BeCouto + atração surpresa","estilo":"Latino, eclético","preco_min":190,"preco_texto":"1º lote unissex R$ 190 (+R$ 19 taxa) · desconto no PIX pelo WhatsApp","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-2027-the-mexican-all-inclusive-open-bar-food-open-drinks-2h/3668425","publico":"Amigos","obs":"Só 50 ingressos no lote"},{"id":"porkscidadenova","nome":"Virada Rock – Porks Cidade Nova","tipo":"Bar/Balada","regiao":"Nordeste","local":"Porks Cidade Nova (União)","horario":"20h–3h","horas":7,"open_bar":"Básico","bar_detalhe":"Chope Pilsen, drinks Veneta e Gingibre, refri, suco, água","open_food":"Petiscos","food_detalhe":"Costelinha barbecue, batata frita, torresmo, massas, mini churros","atracoes":"Banda Disco Velho, Pearl Jeam BH","estilo":"Pop rock","preco_min":180,"preco_texto":"2º lote R$ 180 · 3º lote R$ 200 (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/virada-rock-bh-porks-cidade-nova/3608226","publico":"Amigos","obs":"100% à prova de chuva"},{"id":"porkscastelo","nome":"Réveillon Porks Castelo","tipo":"Bar/Balada","regiao":"Pampulha","local":"Porks Castelo","horario":"21h–5h","horas":8,"open_bar":"Básico","bar_detalhe":"Chope Pilsen, drinks de máquina, refri, suco, água","open_food":"Completo","food_detalhe":"Batata, costelinha, pernil e janta (arroz, tropeiro)","atracoes":"Banda Tutu Marambah + DJ (Festa Ploc, anos 80)","estilo":"Anos 80, pop","preco_min":150,"preco_texto":"Promo 4 pessoas R$ 600 (R$ 150 cada, ganha espumante); individual promocional encerrado","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-2027-porks-castelo/3656759","publico":"Amigos","obs":"Bom para grupos de 4"},{"id":"forroveillon","nome":"Forróveillon Sempre Doce 2027","tipo":"Bar/Balada","regiao":"Norte","local":"Baião de Três (Av. Vilarinho, Venda Nova)","horario":"21h30–4h","horas":6.5,"open_bar":"Básico","bar_detalhe":"Brahma, Heineken, catuaba, batida, energético, refri, suco","open_food":"Completo","food_detalhe":"Frios, salgadinhos, comida de boteco e jantar","atracoes":"Trio Assum Preto + DJs","estilo":"Forró","preco_min":110,"preco_texto":"Individual R$ 110 · mesa 2 R$ 240 · 4 R$ 480 · 6 R$ 720 (lote até 20/12)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/forroveillon-sempre-doce-2027/3670297","publico":"Amigos","obs":"Mais barata com open bar e comida"},{"id":"juntojuntinho","nome":"Réveillon All Inclusive Junto Juntinho","tipo":"Bar/Balada","regiao":"Oeste","local":"Junto Juntinho Bar (Prado)","horario":"21h–3h","horas":6,"open_bar":"Básico","bar_detalhe":"Chopp Laut, caipirinha de vodka, refri, água","open_food":"Completo","food_detalhe":"Buffet mineiro: petiscos, pernil, arroz, massa, salada","atracoes":"Música ao vivo: latina, anos 80 e samba raiz","estilo":"Samba, latina, anos 80","preco_min":280,"preco_texto":"Mesa 4 pessoas R$ 1.120 (R$ 280 cada) · individual R$ 295 (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-all-inclusive-junto-juntinho-bar/3603176","publico":"Amigos","obs":"Clima de quintal, intimista"},{"id":"clubedaesquina","nome":"Réveillon Clube da Esquina – Nada Será Como Antes","tipo":"Bar/Balada","regiao":"Leste","local":"Bar e Museu Clube da Esquina (Santa Tereza)","horario":"20h–3h","horas":7,"open_bar":"Incluso","bar_detalhe":"Bebidas no formato all inclusive","open_food":"Completo","food_detalhe":"Entradas, pratos quentes e mesa de sobremesas","atracoes":"Banda MPBar, Banda Equatorial (clássicos do Clube da Esquina)","estilo":"MPB, anos 70–90","preco_min":440,"preco_texto":"2º lote R$ 440 (+10%) · poucos ingressos","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-all-inclusive-2027-clube-da-esquina-bh-santa-tereza-nada-sera-como-antes/3658357","publico":"Amigos","obs":"Dois palcos"},{"id":"nie","nome":"Réveillon Terraço Niê 2027","tipo":"Bar/Balada","regiao":"Centro","local":"Terraço Niê, Edifício Niemeyer","horario":"20h–5h","horas":9,"open_bar":"Completo","bar_detalhe":"Espumante, Aperol, Negroni, Fitzgerald, gin tônica, Corona, Stella","open_food":"Petiscos","food_detalhe":"Mesa de frios até 3h e café com docinhos; pratos à parte","atracoes":"DJs Bela Ribas, Vinicius Amaral, Marjorie","estilo":"DJ, house","preco_min":480,"preco_texto":"Avulso sem mesa R$ 480 · mesa R$ 550–600 por pessoa (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-terraco-nie-2027/3624252","publico":"Amigos","obs":"Clima intimista com vista"},{"id":"monte","nome":"Réveillon do Montê 2027","tipo":"Bar/Balada","regiao":"Centro","local":"Montê Bar (Praça Rui Barbosa)","horario":"20h–5h","horas":9,"open_bar":"Não","bar_detalhe":"Comanda individual; brinde com shot · mesa de 4 ganha espumante","open_food":"Petiscos","food_detalhe":"Mesa de frios até 2h; cardápio à la carte","atracoes":"DJ Alex C, Grupo Deixa Falar, DJ Paula Vilarino","estilo":"Pagode, samba, DJ","preco_min":150,"preco_texto":"Avulso R$ 150 · com mesa R$ 200 por pessoa (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-do-monte-2027/3632301","publico":"Amigos","obs":"Paga só o que consumir"},{"id":"noalto","nome":"Virada No Alto 2027","tipo":"Bar/Balada","regiao":"Centro","local":"No Alto, 24º andar (Rua Tamoios, 200)","horario":"21h–5h","horas":8,"open_bar":"Não","bar_detalhe":"Bebidas não inclusas","open_food":"Incluso","food_detalhe":"Open food e café da manhã (segundo a divulgação)","atracoes":"Line-up em breve","estilo":"DJ","preco_min":180,"preco_texto":"2º lote R$ 180 · combo 4 ingressos + 1 espumante (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/virada-no-alto-2027/3640880","publico":"Amigos","obs":"Vista panorâmica, climatizado; dress code branco/dourado"},{"id":"telecurso","nome":"Telecurso 2027 – Réveillon na Casa Sapucaí","tipo":"Bar/Balada","regiao":"Leste","local":"Casa Sapucaí (Floresta)","horario":"21h–6h","horas":9,"open_bar":"Não","bar_detalhe":"Bebidas no preço normal da casa","open_food":"Não","food_detalhe":"Mesa de café da manhã ao amanhecer","atracoes":"Hits dos anos 2000, pop e funk","estilo":"Anos 2000, pop, funk","preco_min":40,"preco_texto":"Promo (até 22h) R$ 40 · 1º lote R$ 50","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/telecurso-2027-reveillon-na-casa/3640756","publico":"Amigos","obs":"Barata e até as 6h"},{"id":"church","nome":"Ano Novo 2027 – Clube Church","tipo":"Bar/Balada","regiao":"Centro-Sul","local":"Clube Church (Savassi)","horario":"22h–5h","horas":7,"open_bar":"Não","bar_detalhe":"Bebidas vendidas normalmente","open_food":"Não","food_detalhe":"—","atracoes":"Não divulgadas","estilo":"Balada","preco_min":30,"preco_texto":"2º lote R$ 30","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/ano-novo-2027-clube-church-quinta-31-12-22h/3652654","publico":"18+, diversidade","obs":"Não entra de chinelo"},{"id":"mito","nome":"Réveillon do Mito 2027","tipo":"Bar/Balada","regiao":"Centro-Sul","local":"Mito Bar (Cruzeiro)","horario":"21h–5h","horas":8,"open_bar":"Não","bar_detalhe":"Bar completo à venda","open_food":"Não","food_detalhe":"Petiscos à venda","atracoes":"Sertanejo + DJ (a confirmar)","estilo":"Sertanejo, DJ","preco_min":100,"preco_texto":"R$ 120 · combo 4 amigos R$ 100 cada","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-do-mito-2027/3652172","publico":"18+","obs":""},{"id":"mckaio","nome":"Réveillon com MC Kaio","tipo":"Bar/Balada","regiao":"Norte","local":"Palazio BH","horario":"21h–5h","horas":8,"open_bar":"Não","bar_detalhe":"Não informado","open_food":"Não","food_detalhe":"Não informado","atracoes":"MC Kaio, DJ João da Inestan, DJ Brenin BHZ","estilo":"Funk","preco_min":20,"preco_texto":"Masculino R$ 20 · feminino grátis até 22h","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-com-mc-kaio/3635382","publico":"Amigos","obs":""},{"id":"energiasurreal","nome":"Réveillon Energia Surreal – Rooftop Pampulha","tipo":"Bar/Balada","regiao":"Pampulha","local":"Rooftop Pampulha (Pampulha Mall, 4º andar)","horario":"20h–3h","horas":7,"open_bar":"Não","bar_detalhe":"Baldes e combos à venda (promo até 21h); 100 primeiros ganham espumante","open_food":"Não","food_detalhe":"Comida à venda","atracoes":"Pagode do Viterbo, Yuri Vieira, DJ residente","estilo":"Pagode, sertanejo","preco_min":50,"preco_texto":"R$ 50 (promo) a R$ 100 (último lote)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-2027-energia-surreal-rooftop-pampulha/3629642","publico":"Amigos","obs":"Coberto; vista dos fogos da Pampulha"},{"id":"otacilio","nome":"Réveillon Otacílio Lounge Bar","tipo":"Bar/Balada","regiao":"Pampulha","local":"Otacílio Lounge Bar (orla da Lagoa)","horario":"19h–3h","horas":8,"open_bar":"Limitado","bar_detalhe":"Cerveja e drink liberados só das 19h às 20h","open_food":"Não","food_detalhe":"—","atracoes":"Mattheus Amaral, DJ Jhonny Borges, Pagode do Humbertto","estilo":"Sertanejo, pagode","preco_min":60,"preco_texto":"2º lote R$ 60 · poucos ingressos","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-otacilio-lounge-bar-orla-da-pampulha/3581364","publico":"Amigos","obs":"Vista para a Lagoa"},{"id":"lab","nome":"Réveillon da LAB","tipo":"Bar/Balada","regiao":"Centro-Sul","local":"LAB (Savassi)","horario":"22h–5h","horas":7,"open_bar":"Não informado","bar_detalhe":"Não informado","open_food":"Não informado","food_detalhe":"Não informado","atracoes":"DJ Betim ATL, MC Mãe","estilo":"Funk, trap","preco_min":30,"preco_texto":"A partir de R$ 30 (segundo a Clib)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-da-lab-w-dj-betim-atl-mc-mae/3561076","publico":"18+","obs":""},{"id":"clubear","nome":"CluBear de Réveillon 2027","tipo":"Festa","regiao":"Pampulha","local":"Espaço Verão","horario":"22h–5h","horas":7,"open_bar":"Não","bar_detalhe":"Open cooler: leve sua bebida · refri e sucos inclusos","open_food":"Petiscos","food_detalhe":"Frios, salgados e petiscos","atracoes":"DJ Miller, DJ João Coelho","estilo":"Pop","preco_min":null,"preco_texto":"Preço não carregou no Sympla · só 80 vagas","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/clubear-de-reveillon-2027/3645130","publico":"LGBTQIA+ (comunidade ursina)","obs":"Pode levar bebida e pedir delivery"},{"id":"bateusaudade","nome":"Bateu Saudade – Réveillon 70, 80, 90","tipo":"Festa","regiao":"Pampulha","local":"Esporte Clube Sírio (São José)","horario":"20h45–4h45","horas":8,"open_bar":"Não informado","bar_detalhe":"Não informado","open_food":"Não informado","food_detalhe":"Não informado","atracoes":"DJ Wender (flashback)","estilo":"Disco, anos 70–90","preco_min":50,"preco_texto":"3º lote R$ 50 · 4º lote R$ 60","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/bateu-saudade-reveillon-70-80-90-discoteca/3654003","publico":"Família","obs":"6ª edição"},{"id":"barorla","nome":"Réveillon da Pampulha – Bar da Orla","tipo":"Bar/Balada","regiao":"Pampulha","local":"Bar da Orla (orla da Lagoa)","horario":"22h–5h","horas":7,"open_bar":"Não informado","bar_detalhe":"Página sem descrição","open_food":"Não informado","food_detalhe":"Página sem descrição","atracoes":"Não divulgadas","estilo":"—","preco_min":null,"preco_texto":"Preço não carregou no Sympla","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-da-pampulha/3603126","publico":"—","obs":"Na orla, perto dos fogos"},{"id":"pinoquio","nome":"Réveillon no Pinóquio","tipo":"Bar/Balada","regiao":"Norte","local":"Espetinho do Pinóquio (Letícia)","horario":"21h–2h","horas":5,"open_bar":"Não informado","bar_detalhe":"Página sem descrição","open_food":"Não informado","food_detalhe":"Página sem descrição","atracoes":"Não divulgadas","estilo":"—","preco_min":30,"preco_texto":"Ingresso único R$ 30","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-no-pinoquio/3652587","publico":"—","obs":""},{"id":"ciadadanca","nome":"Réveillon Cia da Dança – Círculo Militar","tipo":"Clube","regiao":"Oeste","local":"Clube Círculo Militar (Av. Raja Gabaglia)","horario":"20h–4h","horas":8,"open_bar":"Limitado","bar_detalhe":"Uma taça de champanhe","open_food":"Completo","food_detalhe":"Ceia (2 cardápios do chef)","atracoes":"Banda Zuquinha e Companhia","estilo":"Baile","preco_min":100,"preco_texto":"Ingresso único R$ 100 (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-cia-da-danca/3666123","publico":"Família","obs":""},{"id":"copmbm","nome":"Réveillon Conectando Gerações – COPMBM","tipo":"Clube","regiao":"Oeste","local":"Clube dos Oficiais PM/BM (Prado)","horario":"21h–3h","horas":6,"open_bar":"Não informado","bar_detalhe":"Não informado","open_food":"Completo","food_detalhe":"Buffet Alvina","atracoes":"Banda TBT","estilo":"Baile","preco_min":540,"preco_texto":"Não sócio R$ 540 · sócio R$ 480 · mesas de 8 · crianças até 12 grátis","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-conectando-geracoes-copmbm-2026-2027/3617698","publico":"Família","obs":"Vendas no Sympla até 28/12"},{"id":"sushimix","nome":"Réveillon Sushi Mix + Nonna Lourdes","tipo":"Restaurante/Hotel","regiao":"Pampulha","local":"Sushi Mix Lounge (orla da Lagoa)","horario":"21h–3h","horas":6,"open_bar":"Incluso","bar_detalhe":"Bebidas inclusas (cardápio no Sympla)","open_food":"Completo","food_detalhe":"Rodízio japonês, pizzas, massas, petiscos, frios e saladas","atracoes":"Música nos 5 ambientes (nomes não divulgados)","estilo":"Gastronomia","preco_min":339,"preco_texto":"Mesa p/ 2 R$ 678 (R$ 339 cada) · infantil R$ 169,50 (2º lote, +10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-sushi-mix-nonna-lourdes-open-bar-open-food-premium/3633830","publico":"Amigos e família","obs":"9ª edição"},{"id":"mustache","nome":"Réveillon Mustache Pizzaria – Hot Point","tipo":"Restaurante/Hotel","regiao":"Nordeste","local":"Mustache Pizzaria (Av. Cristiano Machado)","horario":"21h–2h","horas":5,"open_bar":"Básico","bar_detalhe":"Chopp Pilsen, long neck, refri, suco, chá","open_food":"Completo","food_detalhe":"Rodízio de pizza e de japonês, frios e antepastos","atracoes":"Trio de MPB e pop (sax, sanfona, violão)","estilo":"MPB","preco_min":399.9,"preco_texto":"Adulto R$ 399,90 · criança 6–10 R$ 199,95 (+10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-mustache-pizzaria-hot-point/3635924","publico":"Família","obs":"Lote muda em 10/12"},{"id":"68pizzeria","nome":"Réveillon 68 La Pizzeria","tipo":"Restaurante/Hotel","regiao":"Centro-Sul","local":"68 La Pizzeria (Lourdes)","horario":"21h30–4h","horas":6.5,"open_bar":"Completo","bar_detalhe":"Chope, drinks, energético, espumante, vinhos","open_food":"Completo","food_detalhe":"Entradas, pizzas e pratos da casa","atracoes":"Gustavo Andrade (blues \u0026 rock), DJ Paula Mendes","estilo":"Blues, rock, DJ","preco_min":500,"preco_texto":"Individual R$ 500 · mesa 4 R$ 1.600 (1º lote, +10%)","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-2027-68-la-pizzeria/3647094","publico":"Amigos","obs":""},{"id":"amadeus","nome":"Réveillon Amadeus","tipo":"Restaurante/Hotel","regiao":"Centro-Sul","local":"Amadeus Restaurante (Boa Viagem)","horario":"19h30–1h","horas":5.5,"open_bar":"Não informado","bar_detalhe":"Não detalhado","open_food":"Completo","food_detalhe":"Buffet livre com ilha de bacalhoada","atracoes":"—","estilo":"Ceia","preco_min":299.9,"preco_texto":"Mesa p/ 2 R$ 599,80 (R$ 299,90 cada) · até sala privada p/ 11","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-2026-amadeus-restaurante-e-bar/3637451","publico":"Família","obs":"Termina 1h"},{"id":"gennaro","nome":"Réveillon Gennaro (Belvedere, Lourdes e Savassi)","tipo":"Restaurante/Hotel","regiao":"Centro-Sul","local":"Gennaro – 3 unidades","horario":"20h–1h30","horas":5.5,"open_bar":"Não informado","bar_detalhe":"Não detalhado","open_food":"Completo","food_detalhe":"Menu em 3 tempos (entrada, prato e sobremesa)","atracoes":"—","estilo":"Jantar italiano","preco_min":249.9,"preco_texto":"Mesa p/ 2 R$ 499,80 (R$ 249,90 cada) · mesas até 12","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-gennaro-2027-unidade-belvedere/3647802","publico":"Família","obs":"Jantar, não é festa"},{"id":"porcao","nome":"Réveillon do Porcão (23ª edição)","tipo":"Restaurante/Hotel","regiao":"Centro-Sul","local":"Espaço Meet (Av. Raja Gabaglia, 2671)","horario":"a partir das 21h","horas":null,"open_bar":"Não informado","bar_detalhe":"Área sem mesas com coquetel especial","open_food":"Completo","food_detalhe":"Rodízio do Porcão (áreas com mesa)","atracoes":"Henrique Portugal (Skank), DJ Júlio Guedes, Rony","estilo":"Pop rock, sertanejo","preco_min":null,"preco_texto":"Preço no site oficial do Porcão","plataforma":"Site do Porcão","url":"https://www.porcao.com.br","publico":"Amigos e família","obs":"Cortina de fogos; estacionamento"},{"id":"bebedouro","nome":"Réveillon Bebedouro Bar \u0026 Fogo","tipo":"Restaurante/Hotel","regiao":"Pampulha","local":"Bebedouro Pampulha e Espaço 356 (Olhos d\u0027Água)","horario":"19h30–3h","horas":7.5,"open_bar":"Limitado","bar_detalhe":"Chope, vinho, espumante, refri e suco; alcoólicos até 1h; coquetéis à parte","open_food":"Completo","food_detalhe":"Churrasco (picanha, ancho, leitão, costela fogo de chão), petiscos e sobremesa","atracoes":"Banda Bebedouro, DJ residente","estilo":"Churrasco com banda","preco_min":329,"preco_texto":"1º lote R$ 329 · criança 5–10 R$ 150 · mesas de 2 a 8 (R$ 598 a R$ 2.392)","plataforma":"Meuipay","url":"https://www.instagram.com/bebedourobarefogo/","publico":"Amigos e família","obs":"Duas unidades ao mesmo tempo"},{"id":"ourominas","nome":"Réveillon Hotel Ouro Minas","tipo":"Restaurante/Hotel","regiao":"Nordeste","local":"Hotel Ouro Minas – Salão Centenário","horario":"noite de 31/12","horas":null,"open_bar":"Incluso","bar_detalhe":"Bebidas inclusas","open_food":"Completo","food_detalhe":"Buffet temático e estações ao vivo","atracoes":"Não divulgadas","estilo":"Ceia","preco_min":780,"preco_texto":"Ceia avulsa R$ 780 por adulto · 6–12 anos R$ 390 · pacotes com hospedagem","plataforma":"Site do hotel","url":"https://www.ourominas.com.br","publico":"Família","obs":"Recreação infantil"},{"id":"chalezinho","nome":"Réveillon no Vila Chalezinho","tipo":"Restaurante/Hotel","regiao":"Nova Lima","local":"Vila Chalezinho (Vila da Serra)","horario":"22h–3h","horas":5,"open_bar":"Limitado","bar_detalhe":"Espumante e vinho (1 garrafa a cada 2 pessoas); demais à parte","open_food":"Completo","food_detalhe":"Menu do chef Willian Oliveira: antipasti, principais e sobremesas","atracoes":"Banda Cia Flashback","estilo":"Flashback","preco_min":null,"preco_texto":"Preço não carregou no Sympla","plataforma":"Sympla","url":"https://www.sympla.com.br/evento/reveillon-no-vila-chalezinho/3620278","publico":"Amigos e família","obs":"Noite de fogos"},{"id":"fogospampulha","nome":"Queima de fogos na Lagoa da Pampulha","tipo":"Público","regiao":"Pampulha","local":"Orla da Lagoa da Pampulha","horario":"noite de 31/12","horas":null,"open_bar":"Não","bar_detalhe":"—","open_food":"Não","food_detalhe":"—","atracoes":"Programação ainda não divulgada pela Prefeitura","estilo":"Evento público","preco_min":0,"preco_texto":"Gratuito","plataforma":"PBH","url":"https://soubh.uai.com.br/noticias/cultura/5-lugares-para-passar-o-reveillon-2027-em-belo-horizonte/","publico":"Todos","obs":"Volta depois de 6 anos; dá pra combinar com uma festa na orla"}];
+const CAT = ['Bebida e comida','Só bebida','Só comida','Nada incluso / sem info'];
+const COL = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)'];
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+const OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const avgTxt = v => v.toFixed(1).replace('.', ',');
+const BAR_YES = ['Completo','Incluso','Básico'];
+const FOOD_YES = ['Completo','Incluso','Petiscos'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => v == null ? 'A confirmar' : v === 0 ? 'Grátis' : 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
+const cat = r => { const b = BAR_YES.includes(r.open_bar), f = FOOD_YES.includes(r.open_food); return b && f ? 0 : b ? 1 : f ? 2 : 3; };
+const tagCls = (v, yes) => yes.includes(v) ? (v === 'Completo' ? 't-yes' : 't-mid') : (v === 'Não' || v === 'Não informado' ? 't-no' : 't-mid');
+const safeUrl = u => /^https:\/\//.test(u) ? u : null;
+const byId = Object.fromEntries(D.map(r => [r.id, r]));
+
+const st = {q: '', tipo: '', reg: '', sort: 'nota', max: 800, all: false};
+const SB_URL = 'https://hwgkziofvfauwsrctpzf.supabase.co', SB_KEY = 'sb_publishable_rSCXWGgUTCGFXQQxdjH-og_PEmMcptd';
+const LS = 'reveillon-bh-2027';
+let saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch {}
+if (!saved.secret) saved.secret = crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => (Math.random() * 16 | 0).toString(16));
+const persist = () => { try { localStorage.setItem(LS, JSON.stringify(saved)); } catch {} };
+persist();
+let myVotes = {...(saved.scores || {})}, votes = {}, canVote = !!saved.name, sb = null;
+const myKey = () => saved.voteId || '__me';
+
+/* summary */
+{
+  const ai = D.filter(r => cat(r) === 0 && r.preco_min > 0).sort((a, b) => a.preco_min - b.preco_min);
+  const med = ai.length ? (ai.length % 2 ? ai[(ai.length - 1) / 2].preco_min : (ai[ai.length / 2 - 1].preco_min + ai[ai.length / 2].preco_min) / 2) : null;
+  const allInc = D.filter(r => cat(r) === 0).length;
+  const lede = document.getElementById('lede');
+  if (ai.length) lede.innerHTML = `<b>${D.length} opções</b> para a virada em BH e Nova Lima. <b>${allInc}</b> incluem bebida e comida no ingresso, de <b>${esc(brl(ai[0].preco_min))}</b> (${esc(ai[0].nome)}) a <b>${esc(brl(ai[ai.length - 1].preco_min))}</b>; metade custa até ${esc(brl(med))}.`;
+  const regs = [...new Set(D.map(r => r.regiao))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  document.getElementById('reg').insertAdjacentHTML('beforeend', regs.map(r => `<option>${esc(r)}</option>`).join(''));
+  const miss = D.filter(r => r.preco_min == null).length;
+  document.getElementById('skynote').textContent += miss ? ` ${miss} festas sem preço confirmado ficam fora do gráfico.` : '';
+}
+
+/* sky chart */
+const svg = document.getElementById('sky'), fig = document.getElementById('fig'), tip = document.getElementById('tip');
+function drawSky() {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const narrow = W < 560, L = narrow ? 10 : 150, R = 24, T = 16, B = 30;
+  const pts = D.filter(r => r.preco_min != null);
+  const maxP = Math.max(800, ...pts.map(r => r.preco_min));
+  const x = v => L + (W - L - R) * v / maxP;
+  const bandH = (H - T - B) / 4;
+  let s = '';
+  const step = narrow ? 200 : 100;
+  for (let v = 0; v <= maxP; v += step) s += `<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H - B}" style="stroke:var(--grid)"/><text x="${x(v)}" y="${H - 8}" text-anchor="middle">${v === 0 ? 'R$ 0' : v}</text>`;
+  CAT.forEach((c, i) => {
+    const y0 = T + i * bandH;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y0 + bandH}" y2="${y0 + bandH}" style="stroke:var(--grid)" stroke-dasharray="2 4"/>`;
+    s += narrow ? `<text class="row" x="${L}" y="${y0 + 14}">${esc(c)}</text>` : `<text class="row" x="${L - 12}" y="${y0 + bandH / 2 + 4}" text-anchor="end">${esc(c)}</text>`;
+    const rows = pts.filter(r => cat(r) === i).sort((a, b) => a.preco_min - b.preco_min);
+    const lanes = [];
+    const cy0 = y0 + bandH / 2 + (narrow ? 8 : 0), gap = 13, maxLane = Math.max(1, Math.floor((bandH - (narrow ? 26 : 10)) / gap / 2));
+    rows.forEach(r => {
+      const cx = x(r.preco_min);
+      let k = 0, lane = 0;
+      const order = [0]; for (let j = 1; j <= maxLane; j++) order.push(-j, j);
+      for (k = 0; k < order.length; k++) { const ln = order[k]; if (!(lanes[ln + 50] > cx - 12)) { lane = ln; break; } }
+      if (k === order.length) lane = order[order.length - 1];
+      lanes[lane + 50] = cx;
+      s += `<circle class="dot" tabindex="0" data-id="${esc(r.id)}" cx="${cx}" cy="${cy0 + lane * gap}" r="6" style="fill:${COL[i]}"><title>${esc(r.nome)}</title></circle>`;
+    });
+    if (i === 0 && rows.length && !narrow) { const a = rows[0], short = a.nome.split(/ [–-] | Sempre | 20\d\d/)[0]; s += `<text class="ann" x="${x(a.preco_min) - 4}" y="${y0 + 12}">${esc(short)} · ${esc(brl(a.preco_min))}, a mais barata com tudo incluso</text>`; }
+  });
+  svg.innerHTML = s;
+}
+const skyObs = new ResizeObserver(drawSky); skyObs.observe(svg);
+function showTip(el) {
+  const r = byId[el.dataset.id]; if (!r) return;
+  tip.innerHTML = `<b>${esc(r.nome)}</b>${esc(brl(r.preco_min))} · ${esc(r.regiao)}<br>Open bar: ${esc(r.open_bar)} · Open food: ${esc(r.open_food)}`;
+  tip.hidden = false;
+  const fb = fig.getBoundingClientRect(), eb = el.getBoundingClientRect();
+  let left = eb.left - fb.left + 12, top = eb.top - fb.top - 10;
+  if (left + 240 > fb.width) left = Math.max(0, eb.left - fb.left - 250);
+  tip.style.left = left + 'px'; tip.style.top = Math.max(0, top) + 'px';
+}
+svg.addEventListener('pointerover', e => { if (e.target.classList.contains('dot')) showTip(e.target); });
+svg.addEventListener('focusin', e => { if (e.target.classList.contains('dot')) showTip(e.target); });
+svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+svg.addEventListener('click', e => { if (e.target.classList.contains('dot')) goTo(e.target.dataset.id); });
+svg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('dot')) goTo(e.target.dataset.id); });
+function goTo(id) {
+  let c = document.getElementById('c-' + id);
+  if (!c) { Object.assign(st, {q: '', tipo: '', reg: '', max: 800, all: false}); syncCtrls(); renderCards(); c = document.getElementById('c-' + id); }
+  if (!c) return;
+  c.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1600);
+}
+
+/* team score */
+function team() {
+  const t = {};
+  for (const [uid, v] of Object.entries(votes)) for (const [id, n] of Object.entries(v.s || {})) {
+    if (!byId[id] || !(n >= 1 && n <= 5)) continue;
+    (t[id] ||= {sum: 0, n: 0, who: []}).sum += n; t[id].n++; t[id].who.push([v.name, n, uid]);
+  }
+  for (const k in t) t[k].avg = t[k].sum / t[k].n;
+  return t;
+}
+
+/* cards */
+const cardsEl = document.getElementById('cards');
+function starHTML(id) {
+  const mine = myVotes[id] || 0;
+  return `<div class="stars" role="group" aria-label="Sua nota" aria-disabled="${!canVote}">` + [1, 2, 3, 4, 5].map(n => `<button type="button" data-id="${esc(id)}" data-n="${n}" class="${n <= mine ? 'on' : ''}" aria-label="${n} de 5" aria-pressed="${n === mine}">${STAR}</button>`).join('') + '</div>';
+}
+function renderCards() {
+  const t = team(), q = st.q.trim().toLowerCase();
+  let list = D.filter(r => (!st.tipo || r.tipo === st.tipo) && (!st.reg || r.regiao === st.reg) && (!st.all || cat(r) === 0)
+    && (st.max >= 800 || (r.preco_min != null && r.preco_min <= st.max))
+    && (!q || [r.nome, r.local, r.atracoes, r.estilo, r.regiao].join(' ').toLowerCase().includes(q)));
+  const pr = r => r.preco_min ?? 1e9;
+  const sorters = {
+    nota: (a, b) => ((t[b.id]?.avg || 0) - (t[a.id]?.avg || 0)) || ((t[b.id]?.n || 0) - (t[a.id]?.n || 0)) || (cat(a) - cat(b)) || pr(a) - pr(b),
+    preco: (a, b) => pr(a) - pr(b),
+    horas: (a, b) => (b.horas || 0) - (a.horas || 0) || pr(a) - pr(b),
+    nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR')
+  };
+  list.sort(sorters[st.sort]);
+  document.getElementById('count').textContent = `Mostrando ${list.length} de ${D.length} opções`;
+  cardsEl.innerHTML = list.length ? list.map(r => {
+    const url = safeUrl(r.url), tm = t[r.id];
+    return `<article class="card" id="c-${esc(r.id)}">
+<h3>${esc(r.nome)}</h3>
+<div class="meta where"><span>${esc(r.local)}</span></div>
+<div class="meta"><span>${esc(r.tipo)}</span><span>${esc(r.regiao)}</span><span>${esc(r.horario)}${r.horas ? ` (${esc(String(r.horas).replace('.', ','))}h)` : ''}</span></div>
+<div class="price"><span class="v${r.preco_min == null ? ' na' : ''}">${esc(brl(r.preco_min))}</span></div>
+<p class="pt">${esc(r.preco_texto)}</p>
+<div class="inc"><div><span class="tag ${tagCls(r.open_bar, BAR_YES)}">Bar: ${esc(r.open_bar)}</span><span class="d">${esc(r.bar_detalhe)}</span></div>
+<div><span class="tag ${tagCls(r.open_food, FOOD_YES)}">Comida: ${esc(r.open_food)}</span><span class="d">${esc(r.food_detalhe)}</span></div></div>
+<p class="att"><b>Atrações:</b> ${esc(r.atracoes)}${r.estilo && r.estilo !== '—' ? ` <span class="d">(${esc(r.estilo)})</span>` : ''}</p>
+<p class="obs">${esc([r.publico && r.publico !== '—' ? 'Público: ' + r.publico : '', r.obs].filter(Boolean).join(' · '))}</p>
+${tm ? `<p class="voters">${tm.who.sort((a, b) => b[1] - a[1]).map(([nm, n]) => `<b>${esc(nm)}</b> ${n}`).join(' · ')}</p>` : ''}
+<div class="foot">${starHTML(r.id)}<span class="team">${tm ? `Turma: ${avgTxt(tm.avg)} de 5 (${tm.n} ${tm.n > 1 ? 'votos' : 'voto'})` : 'Turma: sem votos'}</span>
+${url ? `<a class="buy" href="${esc(url)}" target="_blank" rel="noopener">Ingressos no ${esc(r.plataforma)}${OUT}</a>` : `<span class="team">${esc(r.plataforma)}</span>`}</div>
+</article>`;
+  }).join('') : '<p class="empty">Nenhuma festa com esses filtros. Tente aumentar o preço máximo ou limpar a busca.</p>';
+}
+
+/* ranking */
+async function renderRank() {
+  const t = team();
+  const top = Object.entries(t).sort((a, b) => b[1].avg - a[1].avg || b[1].n - a[1].n).slice(0, 10);
+  document.getElementById('rkempty').hidden = top.length > 0;
+  document.getElementById('rklist').innerHTML = top.map(([id, v], i) => `<li><span class="n">${i + 1}</span><button type="button" data-go="${esc(id)}">${esc(byId[id].nome)}</button><span class="sc">${avgTxt(v.avg)} · ${v.n} ${v.n > 1 ? 'votos' : 'voto'}</span><span class="bar"><span style="width:${(v.avg / 5 * 100).toFixed(0)}%"></span></span></li>`).join('');
+  const people = voters();
+  document.getElementById('who').textContent = people.length ? `Já votaram (${people.length}): ` + people.map(([, v]) => v.name).join(', ') : '';
+  renderMatrix(t, people);
+}
+function voters() {
+  return Object.entries(votes).filter(([, v]) => Object.keys(v.s || {}).length).sort((a, b) => a[1].name.localeCompare(b[1].name, 'pt-BR'));
+}
+function renderMatrix(t, people) {
+  const el = document.getElementById('matrix');
+  const rows = Object.entries(t).sort((a, b) => b[1].avg - a[1].avg || b[1].n - a[1].n);
+  if (!rows.length) { el.innerHTML = '<p class="empty" style="padding:16px;margin:0">Ainda não tem votos. Assim que alguém der nota, aparece aqui quem deu quanto para cada festa.</p>'; return; }
+  el.innerHTML = `<table><thead><tr><th scope="col">Festa</th><th scope="col">Média</th>${people.map(([, v]) => `<th scope="col">${esc(v.name)}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map(([id, s]) => `<tr><td><button type="button" data-go="${esc(id)}">${esc(byId[id].nome)}</button></td><td class="avg">${avgTxt(s.avg)}</td>` +
+      people.map(([uid, v]) => { const n = v.s?.[id]; return n ? `<td><span class="sc" style="--k:${((n - 1) / 4).toFixed(2)}">${n}</span></td>` : '<td class="none">–</td>'; }).join('') + '</tr>').join('') +
+    '</tbody></table>';
+}
+document.getElementById('matrix').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goTo(b.dataset.go); });
+document.getElementById('rklist').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goTo(b.dataset.go); });
+
+/* controls */
+const $ = id => document.getElementById(id);
+function syncCtrls() { $('q').value = st.q; $('tipo').value = st.tipo; $('reg').value = st.reg; $('sort').value = st.sort; $('max').value = st.max; $('all').checked = st.all; $('maxv').textContent = st.max >= 800 ? 'qualquer preço' : brl(st.max); }
+$('q').addEventListener('input', e => { st.q = e.target.value; renderCards(); });
+$('tipo').addEventListener('change', e => { st.tipo = e.target.value; renderCards(); });
+$('reg').addEventListener('change', e => { st.reg = e.target.value; renderCards(); });
+$('sort').addEventListener('change', e => { st.sort = e.target.value; renderCards(); });
+$('max').addEventListener('input', e => { st.max = +e.target.value; syncCtrls(); renderCards(); });
+$('all').addEventListener('change', e => { st.all = e.target.checked; renderCards(); });
+/* voting */
+function setStatus(t) { $('status').textContent = t; }
+function mineLocal() { if (saved.name && Object.keys(myVotes).length) votes[myKey()] = {name: saved.name, s: {...myVotes}}; else delete votes[myKey()]; }
+function statusLine() {
+  if (!saved.name) return setStatus('Escreva seu nome acima e dê de 1 a 5 estrelas nas festas que te interessam.');
+  const mine = Object.keys(myVotes).length;
+  setStatus(mine ? `Você deu nota para ${mine} ${mine > 1 ? 'festas' : 'festa'}. Toque de novo na mesma estrela para tirar a nota.` : 'Agora é só dar de 1 a 5 estrelas nas festas que te interessam.');
+}
+function showMe() {
+  $('meform').hidden = !!saved.name; $('as').hidden = !saved.name;
+  $('asname').textContent = saved.name || ''; canVote = !!saved.name;
+}
+let writing = false, dirty = false;
+async function flush() {
+  if (!sb || !saved.name) return;
+  if (writing) { dirty = true; return; }
+  writing = true;
+  try {
+    const {data, error} = await sb.rpc('cast_vote', {p_secret: saved.secret, p_name: saved.name, p_scores: {...myVotes}});
+    if (error) throw error;
+    if (data && data !== saved.voteId) { delete votes[myKey()]; saved.voteId = data; persist(); }
+    statusLine();
+  } catch (e) { setStatus('Não deu para salvar seu voto agora. Confira a internet e toque de novo.'); }
+  writing = false;
+  if (dirty) { dirty = false; flush(); }
+}
+$('meform').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('nome').value.trim().replace(/\s+/g, ' ').slice(0, 40);
+  if (!n) return;
+  saved.name = n; persist(); showMe(); mineLocal(); statusLine();
+  renderCards(); renderRank(); flush();
+});
+$('rename').addEventListener('click', () => { $('nome').value = saved.name || ''; saved.name = ''; showMe(); $('nome').focus(); statusLine(); renderCards(); });
+cardsEl.addEventListener('click', e => {
+  const b = e.target.closest('.stars button'); if (!b) return;
+  if (!saved.name) { setStatus('Primeiro escreva seu nome, para a turma saber de quem é a nota.'); $('ranking').scrollIntoView({block: 'nearest'}); $('nome').focus(); return; }
+  const id = b.dataset.id, n = +b.dataset.n;
+  if (myVotes[id] === n) delete myVotes[id]; else myVotes[id] = n;
+  saved.scores = {...myVotes}; persist(); mineLocal();
+  b.parentElement.outerHTML = starHTML(id);
+  renderRank(); statusLine(); flush();
+});
+
+showMe(); mineLocal(); syncCtrls(); renderCards(); renderRank(); setStatus('Carregando votos…');
+
+async function load() {
+  const {data, error} = await sb.from('votes').select('id,name,scores').limit(1000);
+  if (error) throw error;
+  const next = {};
+  for (const r of data || []) if (r.scores && typeof r.scores === 'object') next[r.id] = {name: r.name, s: r.scores};
+  votes = next;
+  if (saved.voteId && votes[saved.voteId] && !writing && !dirty) {
+    const srv = votes[saved.voteId];
+    if (!Object.keys(myVotes).length) { myVotes = {...srv.s}; saved.scores = {...myVotes}; persist(); }
+  }
+  if (saved.voteId && votes[saved.voteId]) votes[saved.voteId] = {name: saved.name || votes[saved.voteId].name, s: {...myVotes}};
+  else mineLocal();
+  renderCards(); renderRank(); statusLine();
+}
+let tm = null;
+const reload = () => { clearTimeout(tm); tm = setTimeout(() => load().catch(() => {}), 400); };
+(async () => {
+  try {
+    const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    sb = createClient(SB_URL, SB_KEY, {auth: {persistSession: false}});
+    await load();
+    if (saved.name && Object.keys(myVotes).length && !(saved.voteId && votes[saved.voteId])) flush();
+    sb.channel('votes').on('postgres_changes', {event: '*', schema: 'public', table: 'votes'}, reload).subscribe();
+    setInterval(reload, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reload(); });
+  } catch (e) { setStatus('Não deu para carregar os votos agora. Recarregue a página em instantes.'); }
+})();
+}
+</script>
+</body>
+</html>
